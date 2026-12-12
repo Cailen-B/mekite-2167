@@ -16,48 +16,36 @@ Survive progressive waves of **Noids** (humanoid robots) across maps of varying 
 
 Gather ammo, shield charges, and **stasis boxes** (homeostasis kits — the future name for medkits). Use old **glass-ups** (smart glasses) as the in-game HUD. Architecture is 2140s **Grecoist Shapism** (the in-world name for Greco-futurism): family homes (~3000 ft²) up to scrapers (skyscrapers), all original and coherent.
 
-Names and culture have shifted. Neural chips replaced phones; most people who had them were “brain-caged” (psychologically toyed with via backdoors) — ~60% of the population went out that way. No cyberpunk holograms or 2080s cyberdigitalist aesthetics. Graphics target modern FPS quality (last 5–6 years: Halo Infinite, R6 Siege, CoD) while running first in the browser, then native on Windows, macOS, Linux, and beyond.
+Names and culture have shifted. Neural chips replaced phones; most people who had them were “brain-caged” (psychologically toyed with via backdoors) — ~60% of the population went out that way. No cyberpunk holograms or 2080s cyberdigitalist aesthetics. Graphics target modern FPS quality (last 5–6 years: Halo Infinite, R6 Siege, CoD).
 
-## Tech Stack (Agent-Centric)
+## Tech Stack
 
-Built in **Expo Exact** (the agent-native, Rust-based framework from the Expo team) and its optional **game engine**.
+**Unity 6** (C#).
 
-- **UI, HUD, menus, accessibility**: Contract (Exact’s declarative, Python-like, strongly-typed language using CSS layout names).
-- **Gameplay, simulation, physics, AI, waves**: Rust (setup/tick model, ECS-style components, Rapier physics, wgpu rendering).
-- **Multi-surface**: One source. Real DOM on web (~20 KB runtime), native hosts elsewhere. Game engine loads on-demand.
-- **Assets**: All original — 3D models (guns, player, Noids, furniture, buildings, foliage, vehicles, skybox), UI, HUD. No third-party packs.
-- **Agent-native**: Designed so coding agents can build, run, see, operate, control the clock, and verify on every platform with the same 10 operations.
-
-Exact is pre-1.0 / pre-alpha (as of late 2026). We treat it as the long-term target while learning the language and engine in real time. Browser-first surface; natives follow.
-
-## Why Exact + Game Engine
-
-- Agent-first design matches the “next-gen, not a one-prompt clip” goal. Players should return for years.
-- True multi-surface from one codebase (web, macOS, Linux, iOS, early Windows/Android).
-- High-performance Rust simulation + GPU rendering (wgpu) with Contract for the glass-ups HUD and menus.
-- Proven examples already exist (Beacons, procedural voxel worlds, tennis with AI, etc.).
-- Fits the request: “new agent centric coding language released by the same group that makes Expo and React.”
+- **Native platforms** (first-class, higher quality): Windows, macOS, Linux — HDRP where appropriate.
+- **Browser**: WebGL 2 / WebGPU export with quality tiers for reasonable load times and playability. Browser-to-browser cross-play only.
+- **Multiplayer**: Authoritative dedicated servers for native cross-play. Isolated or platform-gated sessions for browser cross-play. Netcode for GameObjects + Unity Gaming Services (or equivalent).
+- **Maps**: Large streaming worlds via Addressables. Expansive but detailed with environmental storytelling (home layouts, props, narrative density). Agent-built from text guidance + reference images.
+- **Assets**: 100% original — 3D models (guns, player, Noids, furniture, buildings, foliage, vehicles, skybox), UI, HUD. No third-party packs.
+- **Agent-centric**: C# codebase designed for coding agents to maintain, extend, and verify.
 
 ## Getting Started
 
-1. Clone the Exact checkout (no npm package yet):
+1. Clone the repo:
    ```bash
-   git clone https://github.com/expo/exact.git
-   cd exact
-   bun scripts/exact.mjs setup   # installs toolchains, asks before Bun/Rust if needed
+   git clone https://github.com/Cailen-B/mekite-2167.git
+   cd mekite-2167
+   git lfs install
+   git lfs pull
    ```
-2. From Exact root, scaffold the game:
-   ```bash
-   bun game/new.mjs ../mekite-2167   # or path of choice
-   cd ../mekite-2167
-   bun game/dev.mjs .
-   ```
-3. Open the printed URL. Edit `logic/src/lib.rs` for gameplay, `app.contract` for HUD/menus.
+2. Open in Unity 6 (Unity Hub). The project uses standard Unity folder structure.
+3. Install required packages via Package Manager (Addressables, Netcode for GameObjects, etc. as added).
+4. For worktrees: use `git worktree add ../mekite-2167-feature-xyz feature/xyz` for parallel agent work. See AGENTS.md for conventions.
 
 See [AGENTS.md](./AGENTS.md) for full agent and contributor instructions.
 
 ## Vision
 
-This is not a quick demo. It is a returnable game with deep world consistency (watts economy, Grecoist Shapism architecture, shifted nomenclature, Zexa as a genuine antagonist). All assets original. Built agent-centrically so the codebase stays maintainable and evolvable for years.
+This is not a quick demo. It is a returnable game with deep world consistency (watts economy, Grecoist Shapism architecture, shifted nomenclature, Zexa as a genuine antagonist). All assets original. Built so the codebase stays maintainable and evolvable for years, with natives feeling first-class and the browser version solid and cross-playable among browsers.
 
 Repo: https://github.com/Cailen-B/mekite-2167
